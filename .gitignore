@@ -87,3 +87,6 @@ dmypy.json
 # OS files
 .DS_Store
 Thumbs.db
+
+# Personal course reference notebooks (not for submission)
+course_refs/
