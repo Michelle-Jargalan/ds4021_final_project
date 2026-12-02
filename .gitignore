@@ -91,3 +91,6 @@ Thumbs.db
 
 # Personal course reference notebooks (not for submission)
 course_refs/
+
+# Local project log for Claude Code
+CLAUDE.md
