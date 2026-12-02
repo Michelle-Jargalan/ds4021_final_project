@@ -1,6 +1,7 @@
-# Data: ignore all CSVs except report_data.csv
+# Data: ignore all CSVs except report_data.csv and train_data.csv
 *.csv
 !report_data.csv
+!train_data.csv
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
