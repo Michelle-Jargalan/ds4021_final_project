@@ -1,6 +1,7 @@
-# Data: ignore all CSVs except report_data.csv
+# Data: ignore all CSVs except report_data.csv and train_data.csv
 *.csv
 !report_data.csv
+!train_data.csv
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -87,3 +88,9 @@ dmypy.json
 # OS files
 .DS_Store
 Thumbs.db
+
+# Personal course reference notebooks (not for submission)
+course_refs/
+
+# Local project log for Claude Code
+CLAUDE.md
