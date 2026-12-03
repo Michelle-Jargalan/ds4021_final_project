@@ -12,7 +12,7 @@
 
 ## Setup
 
-Requires Python 3.11 or newer (developed on Python 3.13). Check your version with `python3 --version`.
+Requires Python 3.12 or newer (developed on Python 3.13). Check your version with `python3 --version`.
 
 1. Create a virtual environment: `python3 -m venv .venv` (Windows: `python -m venv .venv`)
 2. Activate it:
