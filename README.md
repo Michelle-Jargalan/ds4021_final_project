@@ -22,19 +22,20 @@ ds4021_final_project/
 ├── README.md
 ├── final_report.pdf                  # 2-page final report
 ├── requirements.txt                  # package versions
-├── kaggle_download.py                # downloads the raw Polymarket data
-├── data_split.py                     # creates the training and reporting sets
+├── kaggle_download.py                # downloads the raw data to data/polymarket_markets.csv (not in git, 202 MB)
+├── data_split.py                     # creates the training and reporting sets from the raw data
 ├── data/
 │   ├── train_data.csv                # training set (16,459 markets)
-│   └── report_data.csv               # reporting set (used only in the final evaluation)
+│   └── report_data.csv               # reporting set (4,115 markets, used only in the final evaluation)
 ├── NOTEBOOKS/
 │   ├── shared_setup.py               # shared inputs, CV folds and metrics for all models
 │   ├── descriptive_analysis.ipynb    # exploratory plots and summary statistics
 │   ├── nn_model_guryan.ipynb         # neural network (Max)
 │   ├── ds4021_final_project_michelle.ipynb                 # random forest and gradient boosting (Michelle)
 │   ├── DS4021-Final-Project-Individual-Component(7).ipynb  # logistic regression and SVM (Kavan)
-│   └── final_evaluation.ipynb        # best model fit on all training data, scored on the reporting set
-└── OUTPUT/                           # figures and tables (most outputs are inline in the notebooks)
+│   └── final_reporting_set_evaluation.ipynb                # best model fit on all training data, scored on the reporting set
+└── OUTPUT/
+    └── README.md                     # all figures and tables are inline in the notebooks
 ```
 
 ### Group member responsibilities
