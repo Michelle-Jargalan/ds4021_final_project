@@ -4,11 +4,45 @@
 
 [CLICK HERE ](https://docs.google.com/document/d/1P2uIGn_ojo2I9igLyMkE7bxGcoA1xyxvQNXMytXRNTU/edit?usp=sharing) to view our project pre-req file.
 
-## Model Assignments
+## Repository contents
 
-- **Max Guryan:** Option 3, one neural network implemented and trained in PyTorch
-- **Michelle Jargalan:** Option 2, one bagging-type model and one boosting-type model
-- **Kavan Wills:** Option 1, a penalized linear model and a support vector machine
+This repository holds our DS 4021 final project: predicting whether a closed Yes/No Polymarket market resolved YES, using market timing, market setup and trading volume.
+
+### Software and platform
+
+- Python 3.13 (3.12 or newer required), run in Jupyter notebooks
+- Packages (pinned in `requirements.txt`): pandas, numpy, scikit-learn, matplotlib, PyTorch (`torch`), kagglehub, ipykernel, ipython
+- Developed on macOS 27; the code has no OS-specific steps
+
+### Map of the repository
+
+```
+ds4021_final_project/
+├── README.md
+├── final_report.pdf                  # 2-page final report
+├── requirements.txt                  # package versions
+├── kaggle_download.py                # downloads the raw Polymarket data
+├── data_split.py                     # creates the training and reporting sets
+├── data/
+│   ├── train_data.csv                # training set (16,459 markets)
+│   └── report_data.csv               # reporting set (used only in the final evaluation)
+├── NOTEBOOKS/
+│   ├── shared_setup.py               # shared inputs, CV folds and metrics for all models
+│   ├── descriptive_analysis.ipynb    # exploratory plots and summary statistics
+│   ├── nn_model_guryan.ipynb         # neural network (Max)
+│   ├── ds4021_final_project_michelle.ipynb                 # random forest and gradient boosting (Michelle)
+│   ├── DS4021-Final-Project-Individual-Component(7).ipynb  # logistic regression and SVM (Kavan)
+│   └── final_evaluation.ipynb        # best model fit on all training data, scored on the reporting set
+└── OUTPUT/                           # figures and tables (most outputs are inline in the notebooks)
+```
+
+### Group member responsibilities
+
+| Member | Modeling task (Individual Component option) | Notebook |
+|---|---|---|
+| Max Guryan | Option 3: neural network in PyTorch | `nn_model_guryan.ipynb` |
+| Michelle Jargalan | Option 2: bagging (random forest) and boosting (histogram gradient boosting) | `ds4021_final_project_michelle.ipynb` |
+| Kavan Wills | Option 1: L2-penalized logistic regression and linear SVM | `DS4021-Final-Project-Individual-Component(7).ipynb` |
 
 ## Setup
 
