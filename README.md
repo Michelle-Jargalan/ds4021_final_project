@@ -10,9 +10,10 @@ This repository holds our DS 4021 final project: predicting whether a closed Yes
 
 ### Software and platform
 
-- Python 3.13 (3.12 or newer required), run in Jupyter notebooks
+- Python 3.12 or newer required (notebooks were run on Python 3.12.11 and 3.13)
+- Jupyter notebooks, run in VS Code with the Jupyter extension and an ipykernel kernel
 - Packages (pinned in `requirements.txt`): pandas, numpy, scikit-learn, matplotlib, PyTorch (`torch`), kagglehub, ipykernel, ipython
-- Developed on macOS 27; the code has no OS-specific steps
+- Operating system: macOS (all three members); the code has no OS-specific steps
 
 ### Map of the repository
 
@@ -59,10 +60,10 @@ Requires Python 3.12 or newer (developed on Python 3.13). Check your version wit
 
 This is a section to explain some discrepancies regarding our original holdout set. We are aware that retaining the original holdout set is important to this project, so this section along with our discussion with Professor Rasero is here for documentation and grading context.
 
-Our submitted prerequisite document from November 17 describes the original 80/20 split of all 100,795 markets, with 20,159 markets reserved for reporting. After submission, Professor Rasero wanted to clarify our outcome variable with us. 
+Our submitted prerequisite document from November 17 describes the original 80/20 split of all 100,795 markets, with 20,159 markets reserved for reporting. Professor Rasero did not approve this original submission because our dataset (both the training and reporting sets) did not have a proper outcome feature. The outcome feature needed to be created, and the dataset needed to be reduced to only Yes/No markets. 
 
-On November 22, when we updated the outcome variable as per Professor Rasero's request, we also mistakenly created a new 80/20 split after filtering the data to 20,574 eligible Yes/No markets. That split contained 16,459 training markets and 4,115 reporting markets. The revised reporting set was created before Professor Rasero marked the prerequisite complete on November 22, and we did not use it for training or model selection. 
+On November 22, when we updated the outcome variable as per Professor Rasero's request, we restarted the split from scratch instead of filtering the existing November 17 training and reporting sets. We filtered the full dataset to 20,574 eligible Yes/No markets and made a new 80/20 split. That split contained 16,459 training markets and 4,115 reporting markets. The revised reporting set was created before Professor Rasero marked the prerequisite complete on November 22, and we did not use it for training or model selection. 
 
-The prerequisite PDF still describes the November 17 split. We didn't realize the discrepancy until Dec 3 when we were working on our individual components. All three individual notebooks ended up using the November 22 training set. The November 22 training and reporting sets had no market IDs in common with each other. 3,279 markets from the November 17 reporting set were assigned to training in the November 22 split. 
+The prerequisite PDF still describes the November 17 split. We didn't realize the discrepancy until Dec 3 when we were working on our individual components. All three individual notebooks ended up using the November 22 training set. The November 22 training and reporting sets had no market IDs in common with each other. 3,279 markets from the November 17 reporting set were assigned to training in the November 22 split. This overlap has no effect on model training, performance or accuracy: the November 17 split was never used by any of our models, and the November 22 reporting set, which shares no markets with the training set, is the only set used for final evaluation.
 
-We disclosed this issue to Professor Rasero on Dec 5. He confirmed that we should leave the individual notebooks as submitted. For the final group evaluation, he said that we should use the original reporting set, retain only the eligible YES/NO markets, and exclude any observations that were subsequently used for training or model selection by any group member. 
+We disclosed this issue to Professor Rasero on Dec 5. He told us to leave everything as it is and use the November 22 split, for both the individual notebooks and the final group evaluation. 
