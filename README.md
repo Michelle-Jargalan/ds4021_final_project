@@ -1,6 +1,6 @@
 # DS4021 Machine Learning Final Project
 
-### Authors: Max G, Michelle J, and Kavan W.
+### Authors: Max Guryan, Michelle Jargalan, and Kavan Wills
 
 [CLICK HERE ](https://docs.google.com/document/d/1P2uIGn_ojo2I9igLyMkE7bxGcoA1xyxvQNXMytXRNTU/edit?usp=sharing) to view our project pre-req file.
 
@@ -8,14 +8,14 @@
 
 This repository holds our DS 4021 final project: predicting whether a closed Yes/No Polymarket market resolved YES, using market timing, market setup and trading volume.
 
-### Software and platform
+## Software and platform
 
 - Python 3.12 or newer required (notebooks were run on Python 3.12.11 and 3.13)
 - Jupyter notebooks, run in VS Code with the Jupyter extension and an ipykernel kernel
 - Packages (pinned in `requirements.txt`): pandas, numpy, scikit-learn, matplotlib, PyTorch (`torch`), kagglehub, ipykernel, ipython
 - Operating system: macOS (all three members); the code has no OS-specific steps
 
-### Map of the repository
+## Map of the repository
 
 ```
 ds4021_final_project/
@@ -38,7 +38,7 @@ ds4021_final_project/
     └── README.md                     # all figures and tables are inline in the notebooks
 ```
 
-### Group member responsibilities
+## Group member responsibilities
 
 | Member | Modeling task (Individual Component option) | Notebook |
 |---|---|---|
@@ -57,7 +57,7 @@ Requires Python 3.12 or newer (developed on Python 3.13). Check your version wit
 3. Install packages: `pip install -r requirements.txt`
 4. Open the notebook and select the `.venv` kernel.
 
-### Split history and final evaluation
+## Split history and final evaluation
 
 This is a section to explain some discrepancies regarding our original holdout set. We are aware that retaining the original holdout set is important to this project, so this section along with our discussion with Professor Rasero is here for documentation and grading context.
 
