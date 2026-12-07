@@ -35,7 +35,8 @@ ds4021_final_project/
 │   ├── DS4021-Final-Project-Individual-Component(7).ipynb  # logistic regression and SVM (Kavan)
 │   └── final_reporting_set_evaluation.ipynb                # best model fit on all training data, scored on the reporting set
 └── OUTPUT/
-    └── README.md                     # all figures and tables are inline in the notebooks
+    ├── README.md                     # what is in this folder
+    └── cv_results.csv                # cross-validated scores of each group member's chosen model
 ```
 
 ## Group member responsibilities
