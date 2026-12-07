@@ -24,9 +24,11 @@ ds4021_final_project/
 ├── requirements.txt                  # package versions
 ├── kaggle_download.py                # downloads the raw data to data/polymarket_markets.csv (not in git, 202 MB)
 ├── data_split.py                     # creates the training and reporting sets from the raw data
+├── build_corrected_reporting_set.py  # builds the corrected reporting set from the original (Nov 17) reporting set
 ├── data/
 │   ├── train_data.csv                # training set (16,459 markets)
-│   └── report_data.csv               # reporting set (4,115 markets, used only in the final evaluation)
+│   ├── report_data_corrected.csv     # reporting set used in the final evaluation (837 markets)
+│   └── report_data.csv               # November 22 reporting set (4,115 markets, kept for reference, not used)
 ├── NOTEBOOKS/
 │   ├── shared_setup.py               # shared inputs, CV folds and metrics for all models
 │   ├── descriptive_analysis.ipynb    # exploratory plots and summary statistics
@@ -36,7 +38,8 @@ ds4021_final_project/
 │   └── final_reporting_set_evaluation.ipynb                # best model fit on all training data, scored on the reporting set
 └── OUTPUT/
     ├── README.md                     # what is in this folder
-    └── cv_results.csv                # cross-validated scores of each group member's chosen model
+    ├── cv_results.csv                # cross-validated scores of each group member's chosen model
+    └── reporting_set_exclusions.csv  # every excluded original reporting market and the reason
 ```
 
 ## Group member responsibilities
@@ -66,6 +69,6 @@ Our submitted prerequisite document from November 17 describes the original 80/2
 
 On November 22, when we updated the outcome variable as per Professor Rasero's request, we restarted the split from scratch instead of filtering the existing November 17 training and reporting sets. We filtered the full dataset to 20,574 eligible Yes/No markets and made a new 80/20 split. That split contained 16,459 training markets and 4,115 reporting markets. The revised reporting set was created before Professor Rasero marked the prerequisite complete on November 22, and we did not use it for training or model selection. 
 
-The prerequisite PDF still describes the November 17 split. We didn't realize the discrepancy until Dec 3 when we were working on our individual components. All three individual notebooks ended up using the November 22 training set. The November 22 training and reporting sets had no market IDs in common with each other. 3,279 markets from the November 17 reporting set were assigned to training in the November 22 split. This overlap has no effect on model training, performance or accuracy: the November 17 split was never used by any of our models, and the November 22 reporting set, which shares no markets with the training set, is the only set used for final evaluation.
+The prerequisite PDF still describes the November 17 split. We didn't realize the discrepancy until Dec 3 when we were working on our individual components. All three individual notebooks ended up using the November 22 training set. The November 22 training and reporting sets had no market IDs in common with each other. 3,279 markets from the November 17 reporting set were assigned to training in the November 22 split. These 3,279 markets were part of the training set for every model, so they cannot be used to evaluate the final model.
 
-We disclosed this issue to Professor Rasero on Dec 5. He told us to leave everything as it is and use the November 22 split, for both the individual notebooks and the final group evaluation. 
+We disclosed this issue to Professor Rasero on Dec 5. To stay as close to the prerequisite as possible while avoiding data leakage, he asked us to evaluate the final model on the original November 17 reporting set, keep only the eligible Yes/No markets, and exclude every market that any group member used for training or model selection. `build_corrected_reporting_set.py` builds this set from the original file in the repository's history (commit d73b69a). Of the 20,159 original reporting markets, 4,116 are eligible Yes/No markets. 3,279 of those are in the training set and were removed, which leaves 837 markets in `data/report_data_corrected.csv`. `OUTPUT/reporting_set_exclusions.csv` lists every excluded market and the reason. The final evaluation notebook uses only this corrected set. The November 22 reporting set (`data/report_data.csv`) is kept for reference but is not used. 
