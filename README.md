@@ -42,6 +42,8 @@ ds4021_final_project/
     └── reporting_set_exclusions.csv  # every excluded original reporting market and the reason
 ```
 
+The raw dataset, `polymarket_markets.csv` (202 MB), is too large to push to GitHub, so it is not in this repository. It can be downloaded from the [Polymarket Prediction Markets](https://www.kaggle.com/datasets/ismetsemedov/polymarket-prediction-markets) dataset on Kaggle. `kaggle_download.py` downloads it and saves it to `data/polymarket_markets.csv`. The training and reporting sets that the notebooks use are already in `data/`, so the raw dataset is only needed to rerun `data_split.py`.
+
 ## Group member responsibilities
 
 | Member | Modeling task (Individual Component option) | Notebook |
