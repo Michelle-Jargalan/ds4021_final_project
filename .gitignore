@@ -2,6 +2,7 @@
 *.csv
 !report_data.csv
 !train_data.csv
+!report_data_corrected.csv
 !OUTPUT/*.csv
 
 # Byte-compiled / optimized / DLL files
